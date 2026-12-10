@@ -1,0 +1,35 @@
+Ref,Block,Value / Part,LTspice model,Function,Key rating / note
+V_SA,Power sources,9 V DC (PWL in transient),ideal voltage source,Solar array EMF (idealised),Thevenin equivalent; a real array is a current source with an I-V knee
+R_SA,Power sources,2 ohm,resistor,Solar array source resistance,Makes the array voltage sag with load
+D_SA,Power sources,MBRS340,standard.dio (onsemi Schottky),Solar blocking / OR-ing diode,40 V / 3 A (model metadata)
+V_BAT,Power sources,7.4 V DC (swept 5.0-8.4 V in DC sweep),ideal voltage source,2S Li-ion battery EMF,No charge/discharge dynamics; no charger modelled
+R_BAT,Power sources,0.1 ohm,resistor,Battery internal resistance,~50 mohm per cell
+D_BAT,Power sources,MBRS340,standard.dio (onsemi Schottky),Battery OR-ing diode,40 V / 3 A (model metadata)
+C_BUS,Bus,100 uF (ESR 20 mohm),capacitor,Bus bulk capacitor,Rate >= 16 V
+R_SENSE1,Payload channel,0.56 ohm,resistor,Current-sense resistor (sets ~1.1 A limit),Dissipates 0.09 W nominal / 0.71 W in limit: use >= 1 W part
+M1,Payload channel,FDS4685,standard.mos (VDMOS P-ch),High-side load switch / pass element,onsemi: -40 V / -8.2 A / Vgs +-20 V / 27 mohm @ -10 V
+Q1,Payload channel,2N3906,standard.bjt (PNP),Current-limit transistor (clamps M1 gate),Turns on at Vbe ~0.6 V across R_SENSE1
+R_GS1,Payload channel,100 kohm,resistor,Gate pull-up (switch OFF by default),
+R_G1,Payload channel,10 kohm,resistor,Gate pull-down via M_EN (switch ON),Gives Vgs ~ -6.9 V when ON
+M_EN,Payload channel,2N7002,standard.mos (VDMOS N-ch),Enable level shifter driven by OBC GPIO,Vth ~1.6 V (model)
+R_DIS1,Payload channel,47 kohm,resistor,Channel output discharge / DC path,Also needed for LTspice operating-point convergence
+C_IN1,Payload channel,10 uF,capacitor,LDO input capacitor,
+U1,Payload channel,LT1529-5,ADI LT1529.lib,5 V 3 A low-dropout regulator,Fixed 5 V; SHDN pulled up via 100 k (pin clamps ~7 V)
+R_SHDN1,Payload channel,100 kohm,resistor,SHDN pull-up to LDO input,Limits current into SHDN clamp
+C_OUT1,Payload channel,22 uF (ESR 50 mohm),capacitor,5 V output capacitor,22 uF per LT1529 stability guidance
+R_PAY,Payload load,12.5 ohm (stepped 1 ohm to open in load sweep),resistor,Payload camera model,0.4 A / 2.0 W at 5 V
+S_FAULT,Payload load,SFAULT switch (Ron 10 mohm),voltage-controlled switch,Test fault injector (not part of real design),Closed 50-60 ms in transient
+R_FAULT,Payload load,1 ohm,resistor,Short-circuit fault resistance (test only),
+R_SENSE2,OBC channel,1.2 ohm,resistor,Current-sense resistor (sets ~0.53 A limit),0.03 W nominal / 0.33 W in limit
+M2,OBC channel,FDS4685,standard.mos (VDMOS P-ch),High-side switch / pass element (always ON),as M1
+Q2,OBC channel,2N3906,standard.bjt (PNP),Current-limit transistor,
+R_GS2,OBC channel,100 kohm,resistor,Gate pull-up,
+R_G2,OBC channel,10 kohm,resistor,Gate tied to ground (always ON),
+R_DIS2,OBC channel,47 kohm,resistor,Channel output discharge / DC path,
+C_IN2,OBC channel,10 uF,capacitor,LDO input capacitor,
+U2,OBC channel,LT1529-3.3,ADI LT1529.lib,3.3 V 3 A low-dropout regulator,Fixed 3.3 V
+R_SHDN2,OBC channel,100 kohm,resistor,SHDN pull-up,
+C_OUT2,OBC channel,22 uF (ESR 50 mohm),capacitor,3.3 V output capacitor,
+R_OBC,OBC load,22 ohm (stepped 0.5-22 ohm in OBC overcurrent test),resistor,Onboard computer model,0.15 A / 0.5 W at 3.3 V
+V_EN,Test control,PWL 0 / 3.3 V,ideal voltage source,Payload enable command (OBC GPIO),ON at 10 ms / OFF at 85 ms
+V_FAULT,Test control,PWL 0 / 1 V,ideal voltage source,Fault injector command,

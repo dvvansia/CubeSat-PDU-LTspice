@@ -1,0 +1,14 @@
+# Vendor datasheets are copyrighted: link their sources in .github/README.md instead
+Datasheets/
+*.pdf
+
+# Python / OS junk
+__pycache__/
+*.pyc
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# LTspice temporary files
+*.tmp
+*.fft

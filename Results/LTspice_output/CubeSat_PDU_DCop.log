@@ -1,0 +1,43 @@
+LTspice 24.1.10 for Windows
+Circuit: J:\Electronics_Engineering\CubeSat_Power_Distribution_Unit\Circuit\CubeSat_PDU_DCop.net
+Start Time: Wed Dec  9 11:27:52 2026
+Options: plotwinsize=0
+solver = Normal
+Maximum thread count: 12
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration failed to find .op point.  (Use ".option noopiter" to skip.)
+Starting Gmin stepping
+Gmin = 10
+Gmin = 1.07374
+Gmin = 0.115292
+Gmin = 0.0123794
+vernier = 0.5
+Gmin = 0.00230769
+vernier = 0.666667
+Gmin = 0.000571329
+vernier = 0.888888
+vernier = 1
+Gmin = 7.02013e-05
+Gmin = 7.53781e-06
+Gmin = 8.09366e-07
+Gmin = 8.6905e-08
+Gmin = 9.33136e-09
+Gmin = 1.00195e-09
+Gmin = 1.07583e-10
+Gmin = 1.15517e-11
+Gmin = 1.24035e-12
+Gmin = 1.33182e-13
+Gmin = 0
+Gmin stepping succeeded in finding the operating point.
+
+Total elapsed time: 0.355 seconds.
+
+Files loaded:
+J:\Electronics_Engineering\CubeSat_Power_Distribution_Unit\Circuit\CubeSat_PDU_DCop.net
+C:\Users\HP\AppData\Local\LTspice\lib\cmp\standard.dio
+C:\Users\HP\AppData\Local\LTspice\lib\cmp\standard.bjt
+C:\Users\HP\AppData\Local\LTspice\lib\cmp\standard.mos
+C:\Users\HP\AppData\Local\LTspice\lib\sub\LT1529.lib
+
