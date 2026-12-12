@@ -138,7 +138,7 @@ The energy balance closes: the sum of the losses equals P_bus - P_loads to withi
 - `load_sweep.csv`
 - `battery_sweep.csv`
 - `results_summary.md`
-- `LTspice_output/`: raw `.raw`, `.log` and `.net` files from LTspice.
+- The raw `.raw`, `.log` and `.net` files from LTspice are in `Circuit/`, next to each schematic.
 
 ## 7. Limitations and assumptions
 1. **Idealised sources.**
